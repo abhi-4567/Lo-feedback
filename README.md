@@ -1,10 +1,10 @@
 # Lo-Feedback 💬
 
-### Share your thoughts. Receive honest feedback. Stay anonymous.
+### Anonymous messages. Honest feedback. Your identity stays private.
 
-Lo-Feedback is an AI-powered anonymous feedback platform where users can create their own profiles and receive honest messages from others without revealing the sender's identity.
+Lo-Feedback is an anonymous feedback platform where users can create a personal profile and receive messages without the sender revealing their identity.
 
-Whether you want to hear what people think, receive suggestions, or simply encourage open conversations, Lo-Feedback makes sharing feedback simple and accessible.
+Visitors can send a message from a public profile without creating an account. Profile owners can manage received messages and use AI-generated prompts to help get conversations started.
 
 <p align="center">
   <a href="https://lofeedback.vercel.app/"><strong>🚀 Visit Live Application</strong></a>
@@ -14,61 +14,69 @@ Whether you want to hear what people think, receive suggestions, or simply encou
 
 ---
 
+## 📑 Contents
+
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [How It Works](#how-it-works)
+- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Available Scripts](#available-scripts)
+- [Deployment](#deployment)
+- [Security & Privacy](#security--privacy)
+- [Author](#author)
+
+---
+
 ## ✨ Features
 
-- **Anonymous Messaging:** Receive messages from people without revealing their identity.
-- **Personalized Profiles:** Get a unique username and share your personal profile link with others.
-- **User Authentication:** Secure registration and login functionality.
-- **Email Verification:** Verify user accounts through email-based verification.
-- **Message Management:** View and manage the anonymous messages you receive.
-- **Message Controls:** Enable or disable the acceptance of new messages whenever you want.
-- **AI-Powered Suggestions:** Generate interesting message suggestions using AI to make starting conversations easier.
-- **Username Availability:** Check whether a username is available during registration.
-- **Responsive Interface:** Access the platform through a clean, user-friendly interface.
+- **Anonymous messaging:** Receive messages through your public profile without exposing the sender in the messaging interface.
+- **Personal profiles:** Share a unique profile link so others can send you a message.
+- **Account security:** Register and sign in with email verification and password hashing.
+- **Message management:** View and delete messages from your dashboard.
+- **Message controls:** Pause or resume accepting new messages at any time.
+- **AI-generated prompts:** Get conversation starters to make it easier for visitors to send a message.
+- **Username availability:** Check whether a username is available during registration.
+- **Responsive interface:** Use the application on desktop and mobile screens.
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Technology       | Purpose                                |
-| ---------------- | -------------------------------------- |
-| Next.js 16       | Full-stack React framework             |
-| React 19         | User interface                         |
-| TypeScript       | Type safety                            |
-| Tailwind CSS     | Styling                                |
-| Base UI / shadcn | UI components                          |
-| MongoDB          | Database                               |
-| Mongoose         | MongoDB object modeling                |
-| NextAuth.js      | Authentication and session management  |
-| Resend           | Email delivery and verification        |
-| OpenAI API       | AI-powered message suggestions         |
-| Vercel AI SDK    | AI integration and streaming responses |
-| Zod              | Schema validation                      |
-| React Hook Form  | Form handling                          |
-| Axios            | HTTP requests                          |
-| Lucide React     | Icons                                  |
+| Technology | Purpose |
+| --- | --- |
+| Next.js 16 (App Router) | Application framework, pages, and API routes |
+| React 19 and TypeScript | User interface and type safety |
+| Tailwind CSS, Base UI, and shadcn | Styling and interface components |
+| MongoDB and Mongoose | Data storage and object modeling |
+| NextAuth.js | Authentication and session management |
+| Resend | Verification email delivery |
+| OpenAI API and Vercel AI SDK | Streaming AI-generated message suggestions |
+| Zod and React Hook Form | Form handling and input validation |
+| Axios | HTTP requests |
+| Lucide React | Icons |
 
 ---
 
 ## ⚙️ How It Works
 
-### 1. Create an Account
+### 1. Create an account
 
 Register using your details and choose a unique username. Verify your email address to activate your account.
 
-### 2. Share Your Profile
+### 2. Share your profile
 
 Once logged in, you get a personalized profile link that you can share with friends, colleagues, or anyone from whom you want feedback.
 
-### 3. Receive Anonymous Messages
+### 3. Receive anonymous messages
 
 Visitors can open your public profile and send you messages without creating an account or revealing their identity.
 
-### 4. Manage Your Messages
+### 4. Manage your messages
 
 View the messages you receive from your dashboard. You can also control whether your profile accepts new messages.
 
-### 5. Generate AI Suggestions
+### 5. Generate AI suggestions
 
 Use AI-powered suggestions to generate interesting questions and prompts that make it easier for others to start a conversation.
 
@@ -80,62 +88,63 @@ Follow these steps to run Lo-Feedback locally.
 
 ### Prerequisites
 
-Make sure you have the following installed:
+Make sure you have the following available:
 
-- [Node.js](https://nodejs.org/)
-- npm (comes with Node.js)
-- [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) account or a local MongoDB instance
-- [Resend](https://resend.com/) account
-- [OpenAI API](https://platform.openai.com/) API key
+- [Node.js 20.9 or later](https://nodejs.org/) and npm
+- A [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) database or a local MongoDB instance
+- A [Resend](https://resend.com/) account and API key
+- An [OpenAI API](https://platform.openai.com/) API key
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/abhi-4567/Lo-feedback.git
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Navigate to the project directory
 
 ```bash
 cd Lo-feedback
 ```
 
-### 3. Install Dependencies
+### 3. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure Environment Variables
+### 4. Configure environment variables
 
-Create a `.env.local` file in the root directory of the project.
-
-Add the following environment variables:
+Set the following environment variables in your local development environment:
 
 ```env
-# MongoDB Connection
 MONGODB_URI="your_mongodb_connection_string"
-
-# NextAuth Configuration
-NEXTAUTH_SECRET="your_nextauth_secret"
+NEXTAUTH_SECRET="your_generated_secret"
 NEXTAUTH_URL="http://localhost:3000"
-
-# Resend Email Service
 RESEND_API_KEY="your_resend_api_key"
-
-# OpenAI API
 OPENAI_API_KEY="your_openai_api_key"
 ```
 
-Replace the placeholder values with your actual credentials.
+| Variable | Used for |
+| --- | --- |
+| `MONGODB_URI` | Connecting to your MongoDB database |
+| `NEXTAUTH_SECRET` | Signing and encrypting authentication tokens |
+| `NEXTAUTH_URL` | The base URL of the app (`http://localhost:3000` for local development) |
+| `RESEND_API_KEY` | Sending account verification emails |
+| `OPENAI_API_KEY` | Generating message suggestions |
+
+Replace each placeholder with your own value. You can generate a secret with Node.js:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
 **Important:**
 
-- Never commit your `.env.local` file to GitHub.
-- Keep your API keys and database credentials private.
-- Configure the corresponding environment variables in Vercel when deploying the application.
+- Keep these values private and do not commit credentials to source control.
+- Add the same variables to your deployment provider's environment settings. Use the deployed app's URL for `NEXTAUTH_URL` in production.
 
-### 5. Run the Development Server
+### 5. Run the development server
 
 ```bash
 npm run dev
@@ -143,7 +152,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-The application should now be running locally.
+The application should now be available at `http://localhost:3000`.
 
 ---
 
@@ -153,36 +162,40 @@ The application follows the Next.js App Router architecture.
 
 ```text
 Lo-feedback/
-│
+├── emails/                 # Verification email template
 ├── public/                 # Static assets
-│
-├── emails/                 # Email templates
-│
 ├── src/
-│   ├── app/                # Application pages and API routes
-│   ├── components/         # Reusable UI components
-│   ├── lib/                # Utility functions and integrations
-│   ├── model/              # Mongoose database models
-│   └── schemas/            # Zod validation schemas
-│
-├── .env.local              # Environment variables (not committed)
+│   ├── app/                # App Router pages and API routes
+│   │   ├── (app)/          # Home and authenticated dashboard
+│   │   ├── (auth)/         # Sign-in, sign-up, and verification pages
+│   │   ├── api/            # Authentication and messaging endpoints
+│   │   └── u/[username]/   # Public profile and message form
+│   ├── messages.json       # Sample messages shown on the home page
+│   ├── middleware.ts       # Route middleware
+│   ├── components/         # Shared interface components
+│   ├── context/            # React context providers
+│   ├── helpers/            # Email and application helpers
+│   ├── lib/                # Database, email, and utility modules
+│   ├── model/              # Mongoose models
+│   ├── schemas/            # Zod validation schemas
+│   └── types/              # Shared TypeScript types
 ├── .gitignore
-├── components.json
-├── next.config.ts
-├── package.json
-└── tsconfig.json
+├── README.md
+├── components.json         # UI component configuration
+├── package.json            # Dependencies and npm scripts
+└── next.config.ts          # Next.js configuration
 ```
 
 ---
 
 ## 📦 Available Scripts
 
-| Command         | Description                   |
-| --------------- | ----------------------------- |
-| `npm run dev`   | Starts the development server |
-| `npm run build` | Creates a production build    |
-| `npm run start` | Starts the production server  |
-| `npm run lint`  | Runs ESLint                   |
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run lint` | Runs ESLint |
+| `npm run build` | Creates a production build |
+| `npm run start` | Starts the production server (run after `npm run build`) |
 
 ---
 
@@ -196,20 +209,20 @@ To deploy your own instance:
 
 1. Fork or clone this repository.
 2. Import the repository into [Vercel](https://vercel.com/).
-3. Configure the required environment variables in your Vercel project settings.
+3. Add the environment variables listed above in your Vercel project settings. Set `NEXTAUTH_URL` to your production URL.
 4. Deploy the application.
 
-Vercel automatically builds and deploys updates whenever changes are pushed to the connected GitHub repository.
+Vercel builds and deploys updates whenever changes are pushed to the connected GitHub repository.
 
 ---
 
 ## 🔐 Security & Privacy
 
-- Authentication is handled using NextAuth.js.
-- Password handling uses bcrypt-based hashing.
-- Input validation is performed using Zod.
-- Sensitive credentials are stored in environment variables rather than source code.
-- Anonymous message senders are not identified to message recipients through the application's messaging interface.
+- Authentication and session management are handled using NextAuth.js.
+- Passwords are hashed with bcrypt before storage.
+- Request data is validated with Zod schemas.
+- Keep database credentials and API keys in environment variables; never expose them in client-side code or commit them to the repository.
+- Sender identity is not shown to recipients in the messaging interface. Avoid including identifying information in message content.
 
 ---
 
