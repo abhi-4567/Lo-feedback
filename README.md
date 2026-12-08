@@ -6,7 +6,11 @@ Lo-Feedback is an AI-powered anonymous feedback platform where users can create 
 
 Whether you want to hear what people think, receive suggestions, or simply encourage open conversations, Lo-Feedback makes sharing feedback simple and accessible.
 
-\<p align="center">   \<a href="[https://lofeedback.vercel.app/](https://lofeedback.vercel.app/)">\<strong>🚀 Visit Live Application\</strong>\</a>   \&nbsp; · \&nbsp;   \<a href="[https://github.com/abhi-4567/Lo-feedback](https://github.com/abhi-4567/Lo-feedback)">\<strong>GitHub Repository\</strong>\</a> \</p>
+<p align="center">
+  <a href="https://lofeedback.vercel.app/"><strong>🚀 Visit Live Application</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/abhi-4567/Lo-feedback"><strong>GitHub Repository</strong></a>
+</p>
 
 ---
 
