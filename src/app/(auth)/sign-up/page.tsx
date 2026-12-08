@@ -118,7 +118,9 @@ export default function SignUpForm() {
 
         <div className="text-center">
           <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl mb-6 text-orange-500">
-            Join True Feedback
+            Join
+            <br />
+            Lo-Feedback
           </h1>
 
           <p className="mb-4">
