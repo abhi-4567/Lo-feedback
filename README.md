@@ -223,6 +223,6 @@ Vercel automatically builds and deploys updates whenever changes are pushed to t
 
 ---
 
-<p align="center">
-  This project was build with the help of Chai-aur-Code yt channel, consider giving the repository a ⭐ on GitHub!
-</p>
+\<p align="center">
+&#x20; This project was build with the help of Chai-aur-Code yt channel, consider giving the repository a ⭐ on GitHub!
+\</p>
