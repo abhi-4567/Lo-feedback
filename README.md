@@ -215,7 +215,7 @@ Vercel automatically builds and deploys updates whenever changes are pushed to t
 
 ## 👨‍💻 Author
 
-**Abhi Sharma**
+**Abhinav Sharma**
 
 - GitHub: [@abhi-4567](https://github.com/abhi-4567)
 - Project: [Lo-Feedback](https://github.com/abhi-4567/Lo-feedback)
@@ -223,6 +223,6 @@ Vercel automatically builds and deploys updates whenever changes are pushed to t
 
 ---
 
-\<p align="center">
-&#x20; This project was build with the help of Chai-aur-Code yt channel, consider giving the repository a ⭐ on GitHub!
-\</p>
+<p align="center">
+  This project was build with the help of Chai-aur-Code yt channel, consider giving the repository a ⭐ on GitHub!
+</p>
