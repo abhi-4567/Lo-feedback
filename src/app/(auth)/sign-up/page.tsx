@@ -90,7 +90,7 @@ export default function SignUpForm() {
         type: 'success',
       });
 
-      router.replace(`/verify/${data.username}`);///may be an issue
+      router.replace(`/verify/${data.username}`);
 
     } catch (error) {
       console.error('Error during sign-up:', error);

@@ -19,12 +19,10 @@ import { AcceptMessageSchema } from '@/schemas/acceptMessageSchema';
 function UserDashboard() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [isSwitchLoading, setIsSwitchLoading] = useState(false);//??
-
-//   const { toast } = useToast();
+  const [isSwitchLoading, setIsSwitchLoading] = useState(false);
 
   const handleDeleteMessage = (messageId: string) => {
-    setMessages(messages.filter((message) => message._id.toString() !== messageId));//added . toString()
+    setMessages(messages.filter((message) => message._id.toString() !== messageId));
   };
 
   const { data: session } = useSession();
@@ -37,28 +35,27 @@ function UserDashboard() {
   });
 
   const { register, watch, setValue } = form;
-  const acceptMessages = watch('acceptMessages');//??
+  const acceptMessages = watch('acceptMessages');
 
   const fetchAcceptMessages = useCallback(async () => {
     setIsSwitchLoading(true);
     try {
       const response = await axios.get<ApiResponse>('/api/accept-messages');
-      setValue('acceptMessages', Boolean(response.data.isAcceptingMessages));//added Boolean()
+      setValue('acceptMessages', Boolean(response.data.isAcceptingMessages));
     } catch (error) {
       const axiosError = error as AxiosError<ApiResponse>;
       toast.add({
         title: 'Error',
         description:
-          // axiosError.response?.data.message ??
+          axiosError.response?.data.message ??
           'Failed to fetch message settings',
-        // variant: 'destructive',
       });
     } finally {
       setIsSwitchLoading(false);
     }
   }, [setValue, toast]);
 
-  const fetchMessages = useCallback(//why useCallback??
+  const fetchMessages = useCallback(
     async (refresh: boolean = false) => {
       setIsLoading(true);
       setIsSwitchLoading(false);
@@ -76,9 +73,9 @@ function UserDashboard() {
         toast.add({
           title: 'Error',
           description:
-            // axiosError.response?.data.message ?? 
+            axiosError.response?.data.message ?? 
             'Failed to fetch messages',
-        //   variant: 'destructive',
+          // variant: 'destructive',
         });
       } finally {
         setIsLoading(false);
@@ -191,7 +188,7 @@ function UserDashboard() {
         {messages.length > 0 ? (
           messages.map((message, index) => (
             <MessageCard
-              key={message._id.toString()}//added toString()
+              key={message._id.toString()}
               message={message}
               onMessageDelete={handleDeleteMessage}
             />

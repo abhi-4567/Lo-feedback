@@ -27,7 +27,6 @@ type MessageCardProps = {
 };
 
 export function MessageCard({ message, onMessageDelete }: MessageCardProps) {
-//   const { toast } = useToast();
 
   const handleDeleteConfirm = async () => {
     try {
@@ -37,7 +36,7 @@ export function MessageCard({ message, onMessageDelete }: MessageCardProps) {
       toast.add({
         title: response.data.message,
       });
-      onMessageDelete(message._id.toString()); //added .toString() from my end
+      onMessageDelete(message._id.toString()); 
  
     } catch (error) {
       const axiosError = error as AxiosError<ApiResponse>;
@@ -45,13 +44,12 @@ export function MessageCard({ message, onMessageDelete }: MessageCardProps) {
         title: 'Error',
         description:
           axiosError.response?.data.message ?? 'Failed to delete message',
-        // variant: 'destructive', changed to below one from my end
+      
         type: 'error'
       });
     } 
   };
 
-  // removed  asChild from the below alertdialogtrigger line 61
   return (
     <Card className="card-bordered bg-linear-to-br from-[#0b0908] via-[#552a12] to-[#f97316] bg-fixed text-white">
       <CardHeader>

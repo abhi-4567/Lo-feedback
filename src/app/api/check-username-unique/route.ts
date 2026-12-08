@@ -8,7 +8,7 @@ const UsernameQuerySchema = z.object({
 });
 
 
-//to check whether the username is unique or not while signin up
+
 export async function GET(request: Request) {
   await dbConnect();
 
@@ -18,7 +18,7 @@ export async function GET(request: Request) {
       username: searchParams.get('username'),
     };
 
-    const result = UsernameQuerySchema.safeParse(queryParams);//validity check is it correct or not according to the schema
+    const result = UsernameQuerySchema.safeParse(queryParams);
 
     if (!result.success) {
       const usernameErrors = result.error.format().username?._errors || [];
